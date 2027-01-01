@@ -1,0 +1,132 @@
+PRE-REGISTRATION (v2, pre-lock revision) -- Calibration of Gaia DR4 conjunction-timing uncertainties against the Kepler Eclipsing Binary Catalog
+Date: 2026-12-30
+Status: DRAFT until committed and tagged on GitHub (the tag is the lock), in a NEW dedicated repository
+(gaia-dr4-timing-calibration), separate from the Section 4 repository. Nothing below may be changed after
+the lock except by a dated amendment.
+
+Revision note (v1 -> v2, made BEFORE any lock and before any data access), after an external critique:
+ (a) added the sigma_tot <= P_V/6 cut (prevents circular wrapping from collapsing z);
+ (b) clarified that the convention swap uses the OTHER conjunction (omega -> omega + pi), never a fixed
+     0.5 P offset; Track B swaps eclipse_time_primary <-> eclipse_time_secondary;
+ (c) replaced the fixed s_z window and N >= 30 verdict by bootstrap confidence intervals and N >= 100 for a
+     verdict. Reason (simulation, verdict_rule_simulation.py): with N = 30, a PERFECTLY calibrated sample failed
+     the v1 window 56% of the time (44% pass); at N = 100, 18%. Power to detect a 1.5x underestimate of sigma
+     is 14% at N = 30 and 83% at N = 100;
+ (d) moved to a separate repository so that Zenodo concept DOIs do not mix projects.
+
+========================================================================
+0. QUESTION
+========================================================================
+The Section 4 count (v1.1.0, doi:10.5281/zenodo.25774886) stopped because the Gaia DR4 conjunction-timing
+uncertainty sigma_T was far wider than the evaluation window. This study asks the converse question:
+for eclipsing binaries with independently known eclipse ephemerides, are the Gaia DR4-predicted conjunction
+times consistent with the true times within the sigma_T we compute from the published covariance?
+Catalog comparison only. NO photometry, NO TPF, NO flux is read anywhere in this study.
+
+========================================================================
+1. DATA (all column names and units to be verified at runtime and logged)
+========================================================================
+- Gaia: gaiadr4.nss_two_body_orbit (columns as in live_schema_report.json of v1.1.0).
+- Reference: Kepler Eclipsing Binary Catalog (Villanova; Kirk et al. 2016): KIC, period, period error,
+  bjd0, bjd0 error, morphology, separation of eclipses. bjd0 is expected in BJD-2400000; verify the
+  time scale and offset from the catalog header and log it before use.
+- Crossmatch KIC <-> Gaia source_id: the gaia-kepler.fun DR4 1-to-1 table, using its own 1-to-1 flag.
+- Known-issues scrub: the same three exclusion lists as in v1.1.0 (fetch date logged).
+- Time handling: Gaia epochs are relative to the reference epoch read from the live schema
+  (expected J2017.5 TCB); convert with astropy.time (TCB -> TDB), then BKJD = BJD_TDB - 2454833.0.
+  Never subtract a hard-coded constant for the TCB/TDB difference.
+
+========================================================================
+2. SAMPLE (locked cuts, each logged with its count)
+========================================================================
+Common cuts:
+- Source in the 1-to-1 crossmatch and in the Villanova catalog; not in the scrub lists.
+- Villanova period, period error, bjd0 and bjd0 error all finite and > 0, else excluded (counted).
+- No minimum period (the 20 d cut of the earlier study does NOT apply here).
+- Morphology > 0.7 (contact/ellipsoidal) is excluded from the primary analysis and reported as a stratum.
+- Systems flagged in the literature (Conroy et al. 2014 ETV catalog) as having strong eclipse-timing
+  variations or a candidate third body are excluded from the primary analysis and reported as a stratum.
+Track A (error-honesty test, z-score): Gaia solutions with fitted period, t_periastron, eccentricity and
+  arg_periastron, all with finite errors and a reconstructable, positive-definite correlation matrix
+  (same reconstruction as section4_count.py in v1.1.0).
+Track B (bias test only, no z-score): Gaia solution_type == EclipsingBinary with finite eclipse_time_primary
+  and/or eclipse_time_secondary. No eclipse-time error column exists, so no z is computed.
+Minimum sample (locked): a track needs N >= 100 systems after all cuts to receive a verdict.
+With 30 <= N < 100 the track is reported DESCRIPTIVELY ONLY (statistics with bootstrap intervals, no verdict).
+With N < 30 it is INCONCLUSIVE. If both tracks have N < 30, STOP the project.
+
+========================================================================
+3. COMPARISON DEFINITION (locked)
+========================================================================
+- Cycle count: n = round((T_Gaia - bjd0_V) / P_V), with P_V the Villanova period.
+  If n * sigma(P_V) > P_V / 4, the cycle count is ambiguous: exclude and count as "ambiguous_cycle".
+- Wrapping guard: after computing sigma_tot = sqrt(sigma_G^2 + sigma_V^2) (a quantity independent of DeltaT),
+  exclude systems with sigma_tot > P_V / 6 (count as "sigma_too_large"; report the excluded fraction per
+  period bin). Rationale: beyond this the wrapped DeltaT is circular and z loses meaning.
+- Villanova predicted time: T_V = bjd0_V + n * P_V.
+- DeltaT = T_Gaia - T_V, wrapped to [-P_V/2, +P_V/2).
+- Period consistency: record the ratio P_Gaia / P_V. Systems with the ratio within 1% of 1 form the
+  primary sample. Ratios within 1% of 0.5 or 2 are counted as alias classes and reported, not analysed
+  for z. All other ratios are counted as "other".
+- Eclipse labelling is ambiguous (Gaia "primary" need not be the deeper eclipse; the arg_periastron
+  convention is not assumed). Locked rule: evaluate ONE global convention hypothesis per track,
+  H1 = Gaia conjunction/eclipse "a" <-> Villanova primary, H2 = swapped. Choose the hypothesis with the
+  smaller robust scatter over the whole track (a single choice, not per system), report both.
+  Per-system selection of the smaller |DeltaT| is NOT allowed (it biases z low).
+  Track A: H2 uses the other conjunction (true anomaly shifted by pi, i.e. omega -> omega + pi), which is
+  NOT a fixed 0.5 P offset for eccentric orbits. Track B: H2 swaps eclipse_time_primary and
+  eclipse_time_secondary.
+
+========================================================================
+4. METRICS AND PASS CRITERIA (locked before any DeltaT is computed)
+========================================================================
+Track A:
+- sigma_G: standard deviation of 5000 Monte Carlo draws (fixed seed 20261230) from the full covariance
+  (period included), propagated to the compared epoch.
+- sigma_V = sqrt( sigma(bjd0_V)^2 + (n * sigma(P_V))^2 ).
+- z = DeltaT / sqrt( sigma_G^2 + sigma_V^2 ).
+- Reported: fractions with |z|<1, <2, <3 with Clopper-Pearson 95% intervals versus 0.683, 0.954, 0.997;
+  median(z); s_z = 1.4826 * MAD(z). Also reported per period bin: <2 d, 2-10 d, 10-50 d, >50 d.
+- Bootstrap: 5000 resamples of the systems (fixed seed) give 95% intervals for s_z and median(z).
+- Verdict (only when N >= 100; fixed rules):
+    OVER-OPTIMISTIC: the 95% interval of s_z lies entirely above 1.0 (point estimate s_z is reported as
+      the factor by which sigma_T underestimates the error; "material" only if s_z >= 1.25).
+    OVER-CONSERVATIVE: the 95% interval of s_z lies entirely below 1.0.
+    CALIBRATION SUPPORTED: the interval of s_z lies within [0.8, 1.25] and the interval of median(z)
+      contains 0 (needs roughly N >= 200 to be attainable).
+    Otherwise: CONSISTENT WITH 1, NOT DISTINGUISHED (report the intervals, no verdict).
+- Sensitivity (reported, does not change the verdict): sigma_V multiplied by 2.
+Track B:
+- Reported: median and 1.4826*MAD of DeltaT in days and in units of P_V, per period bin; fraction of
+  the global convention swap; alias fractions. No z-score and no pass/fail verdict.
+
+========================================================================
+5. PRE-ANALYSIS SELF-TEST (zero real data)
+========================================================================
+Closure test of the code: simulate >= 2000 synthetic orbits with known true conjunction times and a
+covariance of Gaia-like size, run the same MC propagation, time conversion and z computation.
+Required: s_z in [0.95, 1.05] and |median(z)| <= 0.05. If it fails, fix the code and re-run the self-test
+only. No real DeltaT may be computed before it passes.
+
+========================================================================
+6. EXECUTION ORDER
+========================================================================
+1. Create the new repository, enable it in Zenodo (GitHub settings), commit this file and
+   verdict_rule_simulation.py, tag pre-registration-dr4-timing-cal-v2, and let Zenodo archive it.
+2. Run the self-test (section 5).
+3. Stage 1, COUNTS ONLY: crossmatch, apply section 2 cuts, report N per track and per exclusion reason.
+   No DeltaT, no z. Apply the N >= 30 gate.
+4. Stage 2 (only for tracks that pass the gate): compute section 3 and 4 once, report everything.
+5. Publish all results, including INCONCLUSIVE and negative, with run_manifest.json (script sha256).
+
+========================================================================
+7. LIMITATIONS DECLARED IN ADVANCE
+========================================================================
+- Selection: only systems with a Gaia solution and a Villanova entry are testable; they favour short
+  periods and deep eclipses. Results do not extend to long-period systems.
+- Villanova bjd0 errors are catalog estimates; the sigma_V sensitivity run bounds this effect.
+- Epoch gap: Kepler (2009-2013) versus the Gaia epoch; the cycle-count rule and its exclusion bound it.
+- This study does not test the Gaia vari_eclipsing_binary table; that needs a separate registration.
+- With N between 100 and 200 a CALIBRATION SUPPORTED verdict is unlikely even for a calibrated sample
+  (simulation: 4% at N = 100, 51% at N = 200); the study is better powered to detect over-optimism.
+- No amendment so far.
