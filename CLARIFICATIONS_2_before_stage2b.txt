@@ -1,0 +1,18 @@
+Clarifications dated 2027-01-01, written BEFORE any DeltaT or z was computed.
+No pre-registered rule is changed.
+
+1. Independent replication of Stages 1 and 2a did NOT reproduce the first run.
+   First run / replication:
+   Stage 1 Track A (solutions/sources): 270/240 vs 273/244
+   Stage 1 Track B: 158/156 vs 151/151
+   Stage 2a Track A final: 115/105 vs 114/104
+   Stage 2a Track B final: 146 vs 139 sources
+   ETV stratum: 47 vs 55 systems
+   The cause is not fully identified.
+2. The replication run is adopted for Stage 2b: its scripts are archived in
+   stage_scripts/ and its ETV list (union of Conroy et al. 2014 tables
+   tableresults, tablerapp, tableMT, from arXiv:1306.0512v2; VizieR was
+   unavailable) matches the wording of the pre-registration.
+3. Final sample: Track A 104 unique sources (verdict-eligible, N>=100);
+   Track B 139 (descriptive only, per the pre-registration).
+4. This supersedes the counts in item 4 of CLARIFICATIONS_1.
