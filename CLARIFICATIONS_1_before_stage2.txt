@@ -1,0 +1,12 @@
+Clarifications dated 2027-01-01, written after Stage 1 counts and BEFORE any DeltaT or z
+was computed. They fill gaps; they change no pre-registered rule.
+
+1. Several Gaia solutions per source_id (and several Villanova rows per KIC): all are analysed.
+   Bootstrap intervals in section 4 resample source_id (clusters), 5000 resamples, seed 20261230.
+2. The positive-definiteness check in Stage 1 was applied to the full correlation matrix.
+   It is retained as run; the 8 excluded Track A systems are reported.
+3. Breakdown by Gaia solution_type (incl. OrbitalPoorlyConstrained) is EXPLORATORY and does not
+   change the verdict.
+4. Stage 1 gate result: Track A N=240 sources, Track B N=156 sources; both verdict-eligible
+   (N >= 100).
+5. Systems lost to missing Villanova errors (186 of 2881, 6.5%) are a declared selection effect.
