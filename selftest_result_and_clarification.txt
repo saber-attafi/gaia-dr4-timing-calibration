@@ -1,0 +1,18 @@
+Self-test result, run on 2027-01-01 (official run, astropy 8.0.3), commit c69d3c3.
+Criteria from PRE_REGISTRATION_dr4_timing_cal.txt section 5: PASSED.
+
+CLARIFICATION (before any real data; changes no rule):
+The pre-registration does not state the epoch at which Gaia and Villanova are compared.
+Implemented interpretation: T_Gaia is the Gaia conjunction of the cycle nearest the Villanova
+bjd0, so n = 0 in the cycle-count rule and sigma_V = sigma(bjd0). This is the same epoch logic
+as the Section 4 count (Gaia predictions extrapolated to the Kepler epoch).
+
+--- printed output of selftest_dr4_timing.py ---
+TCB->TDB check: max |difference| = 1.44e-04 s  (OK)
+systems simulated: 20000, kept after sigma_tot <= P/6: 19194 (96.0%)
+ALL: median(z) = +0.0053, s_z = 0.9867
+P in [2,10): N=5701 median(z)=+0.0093 s_z=1.0010
+P in [10,50): N=5878 median(z)=+0.0139 s_z=0.9735
+P in [50,400): N=7615 median(z)=-0.0067 s_z=0.9841
+OFFICIAL RUN: YES
+SELF-TEST RESULT: PASS  (criteria: s_z in [0.95,1.05], |median|<=0.05, conversion OK, kept>=2000)
