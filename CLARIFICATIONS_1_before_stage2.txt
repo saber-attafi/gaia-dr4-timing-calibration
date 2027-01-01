@@ -10,3 +10,8 @@ was computed. They fill gaps; they change no pre-registered rule.
 4. Stage 1 gate result: Track A N=240 sources, Track B N=156 sources; both verdict-eligible
    (N >= 100).
 5. Systems lost to missing Villanova errors (186 of 2881, 6.5%) are a declared selection effect.
+6. Stage 2 begins with an outcome-blind step 2a: for every system compute sigma_G, sigma_V,
+   sigma_tot, apply the sigma_tot <= P_V/6 cut, and classify the period ratio P_Gaia/P_V
+   (classes of section 3). No DeltaT and no z are computed in 2a. Verdict eligibility
+   (N >= 100 unique sources per track) is decided on the N remaining after 2a.
+   Step 2b computes DeltaT and z once.
