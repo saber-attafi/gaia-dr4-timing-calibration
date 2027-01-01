@@ -1,0 +1,345 @@
+{
+  "stage": "STAGE_2A_OUTCOME_BLIND",
+  "generated_at_utc": "2027-01-01T13:12:23.861016+00:00",
+  "seed": 20261230,
+  "n_mc_draws": 5000,
+  "script_sha256": "58c480ec47ba8ca472ec9ab7977469819b1ae422e649526538425d7393e90f42",
+  "governing_docs_sha256": {
+    "PRE_REGISTRATION_dr4_timing_cal.txt": "f60dce782497c60ffe2b30610d4a61c0e8b8354d7990c8bd97f1850bbf335d34",
+    "selftest_result_and_clarification.txt": "a90600cc3dfbd6a82ad1f210e6469565aa26669f8409e7607eee2acc56b7fe65",
+    "CLARIFICATIONS_1_before_stage2.txt": "fbc7428cb17096354393a10c80f061457b98833bc5b08140fa601fa90b042d45"
+  },
+  "forbidden_check": {
+    "DeltaT_computed_or_stored": false,
+    "z_computed_or_stored": false,
+    "fractional_cycle_residual_discarded": true,
+    "photometry_or_tpf_used": false
+  },
+  "track_A": {
+    "stage1_input": {
+      "N_solutions": 273,
+      "N_unique_sources": 244,
+      "period_bins_solutions": {
+        "<2": 46,
+        "2-10": 87,
+        "10-50": 75,
+        ">50": 65
+      },
+      "period_bins_unique_sources": {
+        "<2": 43,
+        "2-10": 85,
+        "10-50": 61,
+        ">50": 55
+      }
+    },
+    "stage1_excluded_corr_reasons": {
+      "non_positive_definite_full": 8
+    },
+    "mc_non_positive_period_count": 10,
+    "after_dropping_non_positive_mc_period": {
+      "N_solutions": 263,
+      "N_unique_sources": 234,
+      "period_bins_solutions": {
+        "<2": 40,
+        "2-10": 87,
+        "10-50": 71,
+        ">50": 65
+      },
+      "period_bins_unique_sources": {
+        "<2": 37,
+        "2-10": 85,
+        "10-50": 57,
+        ">50": 55
+      }
+    },
+    "excluded_sigma_too_large": {
+      "N_solutions": 137,
+      "N_unique_sources": 131,
+      "by_period_bin": {
+        "<2": {
+          "excluded": 35,
+          "total": 40,
+          "fraction": 0.875
+        },
+        "2-10": {
+          "excluded": 57,
+          "total": 87,
+          "fraction": 0.6552
+        },
+        "10-50": {
+          "excluded": 32,
+          "total": 71,
+          "fraction": 0.4507
+        },
+        ">50": {
+          "excluded": 13,
+          "total": 65,
+          "fraction": 0.2
+        }
+      }
+    },
+    "after_sigma_tot_le_Pv_over_6": {
+      "N_solutions": 126,
+      "N_unique_sources": 115,
+      "period_bins_solutions": {
+        "<2": 5,
+        "2-10": 30,
+        "10-50": 39,
+        ">50": 52
+      },
+      "period_bins_unique_sources": {
+        "<2": 5,
+        "2-10": 30,
+        "10-50": 36,
+        ">50": 44
+      }
+    },
+    "after_sigma_tot_le_Pv_over_6_if_nonpos_kept": {
+      "N_solutions": 126,
+      "N_unique_sources": 115,
+      "period_bins_solutions": {
+        "<2": 5,
+        "2-10": 30,
+        "10-50": 39,
+        ">50": 52
+      },
+      "period_bins_unique_sources": {
+        "<2": 5,
+        "2-10": 30,
+        "10-50": 36,
+        ">50": 44
+      }
+    },
+    "period_ratio_classes_before_sigma_cut_solutions": {
+      "primary_ratio_1": 161,
+      "alias_0.5": 2,
+      "alias_2.0": 0,
+      "other": 100
+    },
+    "period_ratio_classes_after_sigma_cut": {
+      "primary_ratio_1": {
+        "N_solutions": 114,
+        "N_unique_sources": 104,
+        "period_bins_solutions": {
+          "<2": 5,
+          "2-10": 27,
+          "10-50": 35,
+          ">50": 47
+        },
+        "period_bins_unique_sources": {
+          "<2": 5,
+          "2-10": 27,
+          "10-50": 32,
+          ">50": 40
+        }
+      },
+      "alias_0.5": {
+        "N_solutions": 1,
+        "N_unique_sources": 1,
+        "period_bins_solutions": {
+          "<2": 0,
+          "2-10": 0,
+          "10-50": 0,
+          ">50": 1
+        },
+        "period_bins_unique_sources": {
+          "<2": 0,
+          "2-10": 0,
+          "10-50": 0,
+          ">50": 1
+        }
+      },
+      "alias_2.0": {
+        "N_solutions": 0,
+        "N_unique_sources": 0,
+        "period_bins_solutions": {
+          "<2": 0,
+          "2-10": 0,
+          "10-50": 0,
+          ">50": 0
+        },
+        "period_bins_unique_sources": {
+          "<2": 0,
+          "2-10": 0,
+          "10-50": 0,
+          ">50": 0
+        }
+      },
+      "other": {
+        "N_solutions": 11,
+        "N_unique_sources": 11,
+        "period_bins_solutions": {
+          "<2": 0,
+          "2-10": 3,
+          "10-50": 4,
+          ">50": 4
+        },
+        "period_bins_unique_sources": {
+          "<2": 0,
+          "2-10": 3,
+          "10-50": 4,
+          ">50": 4
+        }
+      }
+    },
+    "final_after_2a_primary_ratio_1": {
+      "N_solutions": 114,
+      "N_unique_sources": 104,
+      "period_bins_solutions": {
+        "<2": 5,
+        "2-10": 27,
+        "10-50": 35,
+        ">50": 47
+      },
+      "period_bins_unique_sources": {
+        "<2": 5,
+        "2-10": 27,
+        "10-50": 32,
+        ">50": 40
+      }
+    },
+    "final_after_2a_primary_ratio_1_if_nonpos_kept": {
+      "N_solutions": 114,
+      "N_unique_sources": 104,
+      "period_bins_solutions": {
+        "<2": 5,
+        "2-10": 27,
+        "10-50": 35,
+        ">50": 47
+      },
+      "period_bins_unique_sources": {
+        "<2": 5,
+        "2-10": 27,
+        "10-50": 32,
+        ">50": 40
+      }
+    },
+    "exploratory_final_by_solution_type": {
+      "AstroSpectroSB1": {
+        "N_solutions": 13,
+        "N_unique_sources": 13
+      },
+      "Orbital": {
+        "N_solutions": 33,
+        "N_unique_sources": 33
+      },
+      "SB1": {
+        "N_solutions": 63,
+        "N_unique_sources": 63
+      },
+      "SB2": {
+        "N_solutions": 5,
+        "N_unique_sources": 5
+      }
+    },
+    "near_sigma_cut_within_3pct": {
+      "excl_nonpos_mc_N_solutions": 2,
+      "excl_nonpos_mc_N_unique_sources": 2,
+      "excl_nonpos_mc_primary_ratio_1_solutions": 2,
+      "incl_nonpos_mc_N_solutions": 2
+    },
+    "verdict_gate": "PROCEED_VERDICT_ELIGIBLE"
+  },
+  "track_B": {
+    "stage1_input": {
+      "N_solutions": 151,
+      "N_unique_sources": 151,
+      "period_bins_solutions": {
+        "<2": 80,
+        "2-10": 68,
+        "10-50": 2,
+        ">50": 1
+      },
+      "period_bins_unique_sources": {
+        "<2": 80,
+        "2-10": 68,
+        "10-50": 2,
+        ">50": 1
+      }
+    },
+    "sigma_cut_applied": false,
+    "period_ratio_classes": {
+      "primary_ratio_1": {
+        "N_solutions": 139,
+        "N_unique_sources": 139,
+        "period_bins_solutions": {
+          "<2": 79,
+          "2-10": 58,
+          "10-50": 1,
+          ">50": 1
+        },
+        "period_bins_unique_sources": {
+          "<2": 79,
+          "2-10": 58,
+          "10-50": 1,
+          ">50": 1
+        }
+      },
+      "alias_0.5": {
+        "N_solutions": 5,
+        "N_unique_sources": 5,
+        "period_bins_solutions": {
+          "<2": 0,
+          "2-10": 5,
+          "10-50": 0,
+          ">50": 0
+        },
+        "period_bins_unique_sources": {
+          "<2": 0,
+          "2-10": 5,
+          "10-50": 0,
+          ">50": 0
+        }
+      },
+      "alias_2.0": {
+        "N_solutions": 5,
+        "N_unique_sources": 5,
+        "period_bins_solutions": {
+          "<2": 1,
+          "2-10": 4,
+          "10-50": 0,
+          ">50": 0
+        },
+        "period_bins_unique_sources": {
+          "<2": 1,
+          "2-10": 4,
+          "10-50": 0,
+          ">50": 0
+        }
+      },
+      "other": {
+        "N_solutions": 2,
+        "N_unique_sources": 2,
+        "period_bins_solutions": {
+          "<2": 0,
+          "2-10": 1,
+          "10-50": 1,
+          ">50": 0
+        },
+        "period_bins_unique_sources": {
+          "<2": 0,
+          "2-10": 1,
+          "10-50": 1,
+          ">50": 0
+        }
+      }
+    },
+    "final_after_2a_primary_ratio_1": {
+      "N_solutions": 139,
+      "N_unique_sources": 139,
+      "period_bins_solutions": {
+        "<2": 79,
+        "2-10": 58,
+        "10-50": 1,
+        ">50": 1
+      },
+      "period_bins_unique_sources": {
+        "<2": 79,
+        "2-10": 58,
+        "10-50": 1,
+        ">50": 1
+      }
+    },
+    "verdict_gate": "PROCEED_VERDICT_ELIGIBLE"
+  }
+}

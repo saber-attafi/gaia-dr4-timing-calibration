@@ -1,0 +1,269 @@
+{
+  "stage": "STAGE_1_COUNTS_ONLY",
+  "generated_at_utc": "2027-01-01T13:11:56.399279+00:00",
+  "pre_registration_sha256": "f60dce782497c60ffe2b30610d4a61c0e8b8354d7990c8bd97f1850bbf335d34",
+  "script_sha256": "f22237530829312346af1719389bafd3c18b054bebe687b0ab38dad8140320bc",
+  "nss_fetch_mode": "loaded_3_checkpoints",
+  "inputs": {
+    "kepler_dr4_1to1_rows": 197877,
+    "kepler_dr4_1to1_unique_kic": 197877,
+    "kepler_dr4_1to1_unique_source_id": 197877,
+    "villanova_rows": 2920,
+    "villanova_unique_kic": 2907,
+    "villanova_duplicate_kic_rows": 13,
+    "known_issues_total_unique_source_ids": 112862,
+    "conroy2014_all_flagged_unique_kic": 229,
+    "conroy2014_third_body_plus_rapp_unique_kic": 198,
+    "gaiadr4_nss_rows_fetched_for_xmatch": 905,
+    "gaiadr4_nss_unique_source_ids_fetched_for_xmatch": 823
+  },
+  "section2_cuts_in_order": {
+    "1_crossmatch_villanova_in_1to1": {
+      "kept_rows": 2909,
+      "kept_unique_kic": 2896,
+      "excluded_not_in_1to1_rows": 11
+    },
+    "2_known_issues_scrub": {
+      "kept_rows": 2881,
+      "kept_unique_kic": 2868,
+      "excluded_scrub_rows": 28
+    },
+    "3_villanova_finite_positive_period_bjd0_errors": {
+      "kept_rows": 2695,
+      "kept_unique_kic": 2682,
+      "excluded_rows": 186,
+      "exclusion_detail_nonexclusive": {
+        "period_bad": 0,
+        "period_err_bad": 25,
+        "bjd0_bad": 0,
+        "bjd0_err_bad": 163
+      }
+    },
+    "4_morphology_gt_0.7_stratum": {
+      "kept_primary_rows": 1823,
+      "kept_primary_unique_kic": 1810,
+      "excluded_to_stratum_rows": 872,
+      "morph_missing_kept_in_primary_rows": 0
+    },
+    "5_conroy2014_etv_stratum": {
+      "kept_primary_rows": 1768,
+      "kept_primary_unique_kic": 1755,
+      "excluded_to_stratum_rows": 55,
+      "overlap_etv_also_in_morph_gt_0.7_rows": 167,
+      "duplicate_kic_rows_in_primary_pool": 13
+    }
+  },
+  "primary": {
+    "label": "primary",
+    "villanova_rows": 1768,
+    "villanova_unique_kic": 1755,
+    "nss_solution_rows": 456,
+    "nss_unique_source_ids": 403,
+    "nss_solution_types": {
+      "EclipsingBinary": 151,
+      "Orbital": 127,
+      "SB1": 107,
+      "EclipsingSpectroSB1": 21,
+      "OrbitalPoorlyConstrained": 19,
+      "AstroSpectroSB1": 16,
+      "OrbitalAlternative": 8,
+      "SB2": 5,
+      "EclipsingSpectroSB2": 2
+    },
+    "track_A": {
+      "finite_P_Tp_e_omega_and_errors_rows": 281,
+      "finite_by_solution_type": {
+        "Orbital": 126,
+        "SB1": 107,
+        "OrbitalPoorlyConstrained": 19,
+        "AstroSpectroSB1": 16,
+        "OrbitalAlternative": 8,
+        "SB2": 5
+      },
+      "excluded_corr_reasons": {
+        "full=non_positive_definite_full|sub4=ok": 8
+      },
+      "N_solutions": 273,
+      "N_unique_sources": 244,
+      "N_solutions_if_sub4_pd_only": 281,
+      "N_unique_sources_if_sub4_pd_only": 247,
+      "solution_types": {
+        "Orbital": 126,
+        "SB1": 107,
+        "OrbitalPoorlyConstrained": 19,
+        "AstroSpectroSB1": 16,
+        "SB2": 5
+      },
+      "period_bins_villanova_solutions": {
+        "<2": 46,
+        "2-10": 87,
+        "10-50": 75,
+        ">50": 65
+      },
+      "period_bins_villanova_unique_sources": {
+        "<2": 43,
+        "2-10": 85,
+        "10-50": 61,
+        ">50": 55
+      }
+    },
+    "track_B": {
+      "eclipsing_binary_rows": 151,
+      "excluded_no_finite_eclipse_time": 0,
+      "N_solutions": 151,
+      "N_unique_sources": 151,
+      "has_primary_and_secondary": 151,
+      "period_bins_villanova_solutions": {
+        "<2": 80,
+        "2-10": 68,
+        "10-50": 2,
+        ">50": 1
+      },
+      "period_bins_villanova_unique_sources": {
+        "<2": 80,
+        "2-10": 68,
+        "10-50": 2,
+        ">50": 1
+      }
+    }
+  },
+  "strata": {
+    "morph_gt_0.7": {
+      "label": "stratum_morph_gt_0.7",
+      "villanova_rows": 872,
+      "villanova_unique_kic": 872,
+      "nss_solution_rows": 301,
+      "nss_unique_source_ids": 289,
+      "nss_solution_types": {
+        "EclipsingBinary": 174,
+        "Orbital": 63,
+        "SB1": 39,
+        "EclipsingSpectroSB1": 12,
+        "OrbitalPoorlyConstrained": 11,
+        "SB2": 1,
+        "VIMO": 1
+      },
+      "track_A": {
+        "finite_P_Tp_e_omega_and_errors_rows": 115,
+        "finite_by_solution_type": {
+          "Orbital": 63,
+          "SB1": 39,
+          "OrbitalPoorlyConstrained": 11,
+          "SB2": 1,
+          "VIMO": 1
+        },
+        "excluded_corr_reasons": {
+          "full=non_finite_correlations|sub4=non_finite_correlations": 1
+        },
+        "N_solutions": 114,
+        "N_unique_sources": 111,
+        "N_solutions_if_sub4_pd_only": 114,
+        "N_unique_sources_if_sub4_pd_only": 111,
+        "solution_types": {
+          "Orbital": 63,
+          "SB1": 39,
+          "OrbitalPoorlyConstrained": 10,
+          "SB2": 1,
+          "VIMO": 1
+        },
+        "period_bins_villanova_solutions": {
+          "<2": 85,
+          "2-10": 29,
+          "10-50": 0,
+          ">50": 0
+        },
+        "period_bins_villanova_unique_sources": {
+          "<2": 84,
+          "2-10": 27,
+          "10-50": 0,
+          ">50": 0
+        }
+      },
+      "track_B": {
+        "eclipsing_binary_rows": 174,
+        "excluded_no_finite_eclipse_time": 0,
+        "N_solutions": 174,
+        "N_unique_sources": 174,
+        "has_primary_and_secondary": 174,
+        "period_bins_villanova_solutions": {
+          "<2": 174,
+          "2-10": 0,
+          "10-50": 0,
+          ">50": 0
+        },
+        "period_bins_villanova_unique_sources": {
+          "<2": 174,
+          "2-10": 0,
+          "10-50": 0,
+          ">50": 0
+        }
+      }
+    },
+    "conroy2014_etv": {
+      "label": "stratum_conroy2014_etv",
+      "villanova_rows": 55,
+      "villanova_unique_kic": 55,
+      "nss_solution_rows": 36,
+      "nss_unique_source_ids": 32,
+      "nss_solution_types": {
+        "EclipsingBinary": 25,
+        "Orbital": 6,
+        "EclipsingSpectroSB1": 4,
+        "SB1": 1
+      },
+      "track_A": {
+        "finite_P_Tp_e_omega_and_errors_rows": 7,
+        "finite_by_solution_type": {
+          "Orbital": 6,
+          "SB1": 1
+        },
+        "excluded_corr_reasons": {},
+        "N_solutions": 7,
+        "N_unique_sources": 7,
+        "N_solutions_if_sub4_pd_only": 7,
+        "N_unique_sources_if_sub4_pd_only": 7,
+        "solution_types": {
+          "Orbital": 6,
+          "SB1": 1
+        },
+        "period_bins_villanova_solutions": {
+          "<2": 7,
+          "2-10": 0,
+          "10-50": 0,
+          ">50": 0
+        },
+        "period_bins_villanova_unique_sources": {
+          "<2": 7,
+          "2-10": 0,
+          "10-50": 0,
+          ">50": 0
+        }
+      },
+      "track_B": {
+        "eclipsing_binary_rows": 25,
+        "excluded_no_finite_eclipse_time": 0,
+        "N_solutions": 25,
+        "N_unique_sources": 25,
+        "has_primary_and_secondary": 25,
+        "period_bins_villanova_solutions": {
+          "<2": 22,
+          "2-10": 3,
+          "10-50": 0,
+          ">50": 0
+        },
+        "period_bins_villanova_unique_sources": {
+          "<2": 22,
+          "2-10": 3,
+          "10-50": 0,
+          ">50": 0
+        }
+      }
+    }
+  },
+  "gates": {
+    "track_A_N_unique_sources": 244,
+    "track_A_gate": "PROCEED_VERDICT_ELIGIBLE",
+    "track_B_N_unique_sources": 151,
+    "track_B_gate": "PROCEED_VERDICT_ELIGIBLE"
+  }
+}

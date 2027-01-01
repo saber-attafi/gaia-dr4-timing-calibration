@@ -1,0 +1,110 @@
+{
+  "created_at_utc": "2027-01-01T13:11:56.399279+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "astropy": "8.0.3",
+    "astroquery": "0.4.12",
+    "scipy": "1.18.1"
+  },
+  "repos": {
+    "gaia-dr4-timing-calibration": {
+      "url": "https://github.com/saber-attafi/gaia-dr4-timing-calibration",
+      "commit": "ef0edd9eaaa59528df7845e845e9a166d2dfb280"
+    },
+    "kic7269493-single-transit": {
+      "url": "https://github.com/saber-attafi/kic7269493-single-transit",
+      "commit": "8fe55a57e45f66511aa713c05413e9434cd4d73d"
+    }
+  },
+  "governing_docs_sha256": {
+    "PRE_REGISTRATION_dr4_timing_cal.txt": "f60dce782497c60ffe2b30610d4a61c0e8b8354d7990c8bd97f1850bbf335d34",
+    "selftest_result_and_clarification.txt": "a90600cc3dfbd6a82ad1f210e6469565aa26669f8409e7607eee2acc56b7fe65",
+    "CLARIFICATIONS_1_before_stage2.txt": "fbc7428cb17096354393a10c80f061457b98833bc5b08140fa601fa90b042d45"
+  },
+  "scripts_sha256": {
+    "parse_bit_index.py": "5e661bf4323ff46a0bd736e1ca66137ea1b3c20b5ee4c65f7a48df7cfcda55b5",
+    "fetch_nss_data.py": "f9d58db08a4fb42e2dfc8b84e17a69fa213298bee05a138158d82be16cedc85c",
+    "stage1_counts.py": "f22237530829312346af1719389bafd3c18b054bebe687b0ab38dad8140320bc",
+    "stage2a_counts.py": "58c480ec47ba8ca472ec9ab7977469819b1ae422e649526538425d7393e90f42"
+  },
+  "seed": 20261230,
+  "catalogs": {
+    "gaia_kepler_dr4_1to1": {
+      "url": "https://users.flatironinstitute.org/~mbedell/gaia-kepler/kepler_dr4_1to1.fits",
+      "sha256": "49d8a44c7a97a274e63f0ba0a16303905e1de056b09202b6ad108ce9f117364f",
+      "rows": 197877
+    },
+    "villanova_kepler_eb": {
+      "url": "https://keplerebs.villanova.edu/ (POST format=file_csv)",
+      "header_comments": [
+        "##",
+        "## Kepler Eclipsing Binary Catalog",
+        "## Revision Date (Y/M/D): Aug. 8, 2019, 2:28 p.m.",
+        "## Download Date (Y/M/D):",
+        "##",
+        "## Query String:",
+        "##"
+      ],
+      "columns": [
+        "KIC",
+        "period",
+        "period_err",
+        "bjd0",
+        "bjd0_err",
+        "morph",
+        "GLon",
+        "GLat",
+        "kmag",
+        "Teff",
+        "SC"
+      ],
+      "bjd0_scale_note": "BJD_TDB - 2400000 (verified from values ~54953-55000 corresponding to Kepler Q0/Q1)",
+      "sha256": "c255a181bfb0674a38331b67479c7779f1ef090ac81e5782cae117f688f3f12a"
+    },
+    "known_issues": {
+      "NSSEclipsingSpectroSBxExcludedSrcs": {
+        "path": "/home/antigravity/dr4_timing_cal/downloads/known_issues/gaia-dr4-known-issue-NSSEclipsingSpectroSBxExcludedSrcs/esbxtoReject.csv",
+        "raw_rows": 560,
+        "unique_source_ids": 560,
+        "sha256": "32b21420d2f59aee8556a12badd1641335f1db91ef3b99ceeb7333857562b73d"
+      },
+      "SourceEnvSpuriousSources": {
+        "path": "/home/antigravity/dr4_timing_cal/downloads/known_issues/gaia-dr4-known-issue-SourceEnvSpuriousSources/gaia-dr4-known-issue-SourceEnvironment_SpuriousSources.txt",
+        "raw_rows": 942,
+        "unique_source_ids": 942,
+        "sha256": "e0ce76a25eea1a82c189cb7070feb03f02e64a564ec3497c2538236ff5affcea"
+      },
+      "NSSSpuriousSrcRVStwobodyorbit": {
+        "path": "/home/antigravity/dr4_timing_cal/downloads/known_issues/gaia-dr4-known-issue-NSSSpuriousSrcRVStwobodyorbit/gaia-dr4-known-issue-NSSSpuriousSrcRVStwobodyorbit.csv",
+        "raw_rows": 111363,
+        "unique_source_ids": 111363,
+        "sha256": "8d03c5949305bc5b8913cbfbcf938ef4aa14e190d321873a5bd49dd1beec6378"
+      }
+    },
+    "conroy2014_etv": {
+      "url": "https://arxiv.org/e-print/1306.0512 (ms.tex, Conroy et al. 2014, AJ 147, 45)",
+      "note": "VizieR J/AJ/147/45 returned 404/timeout; extracted directly from arXiv:1306.0512v2 ms.tex (Tables tableresults=177, tablerapp=21, tableMT=31; union=229 unique KICs).",
+      "tableresults_count": 177,
+      "tablerapp_count": 21,
+      "tableMT_count": 31,
+      "all_flagged_union_count": 229
+    },
+    "gaiadr4_nss_two_body_orbit": {
+      "schema_csv": "/home/antigravity/dr4_timing_cal/live_schema_full.csv",
+      "bit_index_doc_url": "https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_non--single_stars/ssec_dm_nss_two_body_orbit.html",
+      "ref_epoch_tcb_jd": 2457936.875,
+      "n_chunks": 3,
+      "rows_fetched": 905,
+      "unique_source_ids": 823
+    }
+  },
+  "forbidden_check": {
+    "DeltaT_computed": false,
+    "z_computed": false,
+    "fractional_residual_computed": false,
+    "photometry_or_tpf_used": false
+  },
+  "stage2a_updated_at_utc": "2027-01-01T13:12:23.861016+00:00"
+}
